@@ -138,7 +138,7 @@ export default function TimelineSection() {
   }, [isPlaying, handleNext]);
 
   return (
-    <div className="w-full h-full min-h-[85vh] flex flex-col justify-between p-4 sm:p-7 lg:p-10 relative z-[2] overflow-hidden select-none">
+    <div className="w-full h-full min-h-[80vh] flex flex-col justify-between p-4 sm:p-7 lg:p-10 relative z-[2] overflow-hidden select-none">
 
       {/* Dynamic Background Ambient Glow */}
       <motion.div
@@ -153,13 +153,13 @@ export default function TimelineSection() {
       />
 
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between w-full relative z-10 border-b border-white/10 pb-3 mb-2">
+      <div className="flex items-center justify-between w-full relative z-10 border-b border-white/10 pb-2.5 mb-2">
         <div className="flex items-center gap-3">
           <span className="uppercase text-[0.68rem] tracking-[0.35em] text-[#B76E79] font-medium">
             04 / Exhibition
           </span>
           <span className="w-[1px] h-3.5 bg-white/20" />
-          <span className="text-[0.68rem] uppercase tracking-[0.2em] text-[#8E8A84]">
+          <span className="text-[0.68rem] uppercase tracking-[0.2em] text-[#8E8A84] hidden sm:inline">
             Memoir Gallery
           </span>
         </div>
@@ -167,7 +167,7 @@ export default function TimelineSection() {
         {/* Play Reel Toggle Button */}
         <button
           onClick={() => setIsPlaying(!isPlaying)}
-          className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[0.65rem] uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer ${
+          className={`flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border text-[0.62rem] sm:text-[0.65rem] uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer ${
             isPlaying
               ? 'border-[#E5C158] bg-[#E5C158]/15 text-[#E5C158] shadow-[0_0_15px_rgba(229,193,88,0.2)]'
               : 'border-white/15 text-[#8E8A84] hover:text-[#F9F6F0] hover:border-white/30 bg-white/3'
@@ -175,12 +175,12 @@ export default function TimelineSection() {
         >
           {isPlaying ? (
             <>
-              <Pause size={12} className="text-[#E5C158] animate-pulse" />
+              <Pause size={11} className="text-[#E5C158] animate-pulse" />
               <span>Pause Reel</span>
             </>
           ) : (
             <>
-              <Play size={12} className="text-[#E5C158]" />
+              <Play size={11} className="text-[#E5C158]" />
               <span>Play Reel</span>
             </>
           )}
@@ -188,7 +188,7 @@ export default function TimelineSection() {
       </div>
 
       {/* Main Exhibition Layout: Spotlight Showcase */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center flex-1 min-h-0 my-auto relative z-10 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8 items-center flex-1 min-h-0 my-auto relative z-10 w-full">
         
         {/* Left Column: Story Details & Navigation */}
         <div className="col-span-1 md:col-span-5 flex flex-col justify-center text-left">
@@ -196,40 +196,39 @@ export default function TimelineSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
+              exit={{ opacity: 0, x: 15 }}
+              transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
             >
               {/* Tag / Category */}
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-2">
                 <span
                   className="w-2 h-2 rounded-full"
                   style={{ background: activeItem.accent }}
                 />
                 <span
-                  className="text-[0.65rem] uppercase tracking-[0.3em] font-medium"
+                  className="text-[0.62rem] sm:text-[0.65rem] uppercase tracking-[0.3em] font-medium"
                   style={{ color: activeItem.accent }}
                 >
                   {activeItem.tag}
                 </span>
-                <span className="text-[0.65rem] text-[#8E8A84]/40 font-mono">
+                <span className="text-[0.62rem] text-[#8E8A84]/40 font-mono">
                   // {activeItem.numeral} OF 09
                 </span>
               </div>
 
               {/* Title */}
               <h2
-                className="text-[clamp(1.8rem,3.8vw,3.2rem)] font-light leading-tight text-[#F9F6F0] mb-4"
-                style={{ fontFamily: 'Cormorant Garamond, serif' }}
+                className="text-[clamp(1.5rem,3.2vw,2.8rem)] font-light leading-tight text-[#F9F6F0] mb-3 serif"
               >
                 {activeItem.label}
               </h2>
 
               {/* Poetic Quote */}
               <blockquote
-                className="text-[clamp(0.95rem,1.4vw,1.15rem)] italic font-light text-[#E5E0D8] leading-relaxed mb-6 border-l-2 pl-4"
-                style={{ borderColor: activeItem.accent, fontFamily: 'Cormorant Garamond, serif' }}
+                className="text-[clamp(0.88rem,1.2vw,1.08rem)] italic font-light text-[#E5E0D8] leading-relaxed mb-4 border-l-2 pl-3.5 serif"
+                style={{ borderColor: activeItem.accent }}
               >
                 "{activeItem.quote}"
               </blockquote>
@@ -237,32 +236,32 @@ export default function TimelineSection() {
           </AnimatePresence>
 
           {/* Controls: Prev / Next buttons */}
-          <div className="flex items-center gap-4 mt-2">
+          <div className="flex items-center gap-3 mt-1">
             <button
               onClick={handlePrev}
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#E5C158] hover:border-[#E5C158] hover:text-[#0b0710] text-[#F9F6F0] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-md"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#E5C158] hover:border-[#E5C158] hover:text-[#0b0710] text-[#F9F6F0] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-md"
               title="Previous Memory"
             >
-              <ChevronLeft size={18} />
+              <ChevronLeft size={17} />
             </button>
             
-            <span className="text-[0.75rem] font-mono tracking-widest text-[#8E8A84]">
+            <span className="text-[0.72rem] font-mono tracking-widest text-[#8E8A84]">
               <span className="text-[#E5C158] font-bold">{activeItem.numeral}</span> / 09
             </span>
 
             <button
               onClick={handleNext}
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#E5C158] hover:border-[#E5C158] hover:text-[#0b0710] text-[#F9F6F0] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-md"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#E5C158] hover:border-[#E5C158] hover:text-[#0b0710] text-[#F9F6F0] flex items-center justify-center transition-all duration-300 cursor-pointer shadow-md"
               title="Next Memory"
             >
-              <ChevronRight size={18} />
+              <ChevronRight size={17} />
             </button>
 
             <button
               onClick={() => setLightboxOpen(true)}
-              className="ml-auto flex items-center gap-1.5 text-[0.65rem] uppercase tracking-[0.2em] text-[#8E8A84] hover:text-[#E5C158] transition-colors cursor-pointer bg-transparent border-none"
+              className="ml-auto flex items-center gap-1.5 text-[0.62rem] uppercase tracking-[0.2em] text-[#8E8A84] hover:text-[#E5C158] transition-colors cursor-pointer bg-transparent border-none"
             >
-              <Maximize2 size={13} />
+              <Maximize2 size={12} />
               <span>Inspect</span>
             </button>
           </div>
@@ -271,14 +270,14 @@ export default function TimelineSection() {
         {/* Right Column: Hero Spotlight Photo Display */}
         <div className="col-span-1 md:col-span-7 flex justify-center items-center w-full">
           <Tilt
-            tiltMaxAngleX={6}
-            tiltMaxAngleY={6}
+            tiltMaxAngleX={5}
+            tiltMaxAngleY={5}
             glareEnable
             glareMaxOpacity={0.12}
             glareColor={activeItem.accent}
-            className="w-full max-w-[460px] h-[340px] sm:h-[400px] lg:h-[430px] relative rounded-[20px] p-3 bg-white/3 border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] backdrop-blur-md group"
+            className="w-full max-w-[440px] h-[220px] sm:h-[310px] md:h-[370px] lg:h-[410px] max-h-[430px] relative slide-card-outer p-2.5 corner-accent group"
           >
-            <div className="w-full h-full rounded-[14px] overflow-hidden relative bg-black/50">
+            <div className="w-full h-full slide-card-inner">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeItem.id}
@@ -286,10 +285,10 @@ export default function TimelineSection() {
                   alt={activeItem.label}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   style={{ objectPosition: activeItem.objPos }}
-                  initial={{ opacity: 0, scale: 0.96, rotateY: 8 }}
-                  animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                  exit={{ opacity: 0, scale: 1.04, rotateY: -8 }}
-                  transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.04 }}
+                  transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
                 />
               </AnimatePresence>
 
@@ -298,7 +297,7 @@ export default function TimelineSection() {
 
               {/* Corner Watermark Badge */}
               <div
-                className="absolute top-4 left-4 text-[0.65rem] uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15"
+                className="absolute top-3 left-3 text-[0.6rem] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15"
                 style={{ color: activeItem.accent }}
               >
                 Memoir // {activeItem.numeral}
@@ -307,18 +306,18 @@ export default function TimelineSection() {
               {/* Expand Trigger Icon on Hover */}
               <button
                 onClick={() => setLightboxOpen(true)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[#F9F6F0] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-[#E5C158] hover:text-[#0b0710]"
+                className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[#F9F6F0] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-[#E5C158] hover:text-[#0b0710]"
                 title="Fullscreen View"
               >
-                <Maximize2 size={14} />
+                <Maximize2 size={12} />
               </button>
 
               {/* Bottom Overlay Label */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[#F9F6F0] pointer-events-none">
-                <span className="serif text-[1.1rem] italic" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[#F9F6F0] pointer-events-none">
+                <span className="serif text-[1rem] italic">
                   {activeItem.label}
                 </span>
-                <Sparkles size={14} style={{ color: activeItem.accent }} />
+                <Sparkles size={13} style={{ color: activeItem.accent }} />
               </div>
             </div>
           </Tilt>
@@ -326,16 +325,16 @@ export default function TimelineSection() {
       </div>
 
       {/* Bottom Row: Interactive Thumbnail Carousel Strip */}
-      <div className="relative z-10 w-full pt-2">
-        <div className="flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto py-2 px-1 no-scrollbar">
+      <div className="relative z-10 w-full pt-1">
+        <div className="flex items-center justify-start md:justify-center gap-2 sm:gap-2.5 overflow-x-auto py-1.5 px-1 no-scrollbar">
           {GALLERY.map((item, idx) => (
             <motion.button
               key={item.id}
               onClick={() => setActiveIdx(idx)}
-              whileHover={{ y: -3, scale: 1.05 }}
-              className={`relative flex-shrink-0 w-12 h-14 sm:w-14 sm:h-16 rounded-lg overflow-hidden border transition-all duration-300 cursor-pointer ${
+              whileHover={{ y: -2, scale: 1.05 }}
+              className={`relative flex-shrink-0 w-11 h-13 sm:w-13 sm:h-15 rounded-lg overflow-hidden border transition-all duration-300 cursor-pointer ${
                 activeIdx === idx
-                  ? 'border-[#E5C158] shadow-[0_0_15px_rgba(229,193,88,0.4)] scale-105'
+                  ? 'border-[#E5C158] shadow-[0_0_15px_rgba(229,193,88,0.4)] scale-105 opacity-100'
                   : 'border-white/10 opacity-50 hover:opacity-100'
               }`}
             >
@@ -347,7 +346,7 @@ export default function TimelineSection() {
               />
               <div className="absolute inset-0 bg-black/30" />
               <div
-                className="absolute bottom-0 left-0 right-0 text-[0.55rem] font-mono text-center py-0.5 bg-black/70"
+                className="absolute bottom-0 left-0 right-0 text-[0.52rem] font-mono text-center py-0.5 bg-black/80"
                 style={{ color: activeIdx === idx ? '#E5C158' : '#8E8A84' }}
               >
                 {item.numeral}
@@ -358,12 +357,9 @@ export default function TimelineSection() {
       </div>
 
       {/* Footer */}
-      <div className="flex justify-between items-center w-full z-10 text-[#8E8A84] text-[0.72rem] pt-2 border-t border-white/5">
+      <div className="flex justify-between items-center w-full z-10 text-[#8E8A84] text-[0.7rem] sm:text-[0.75rem] pt-1.5 border-t border-white/5">
         <div className="tracking-[0.15em] uppercase">Volume 26 / Page 04</div>
-        <div
-          className="text-[1.1rem] italic font-medium text-[#E5C158]"
-          style={{ fontFamily: 'Cormorant Garamond, serif' }}
-        >
+        <div className="text-[1.1rem] italic font-medium text-[#E5C158] serif">
           04
         </div>
       </div>
@@ -375,45 +371,39 @@ export default function TimelineSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
             onClick={() => setLightboxOpen(false)}
           >
             <button
               onClick={() => setLightboxOpen(false)}
-              className="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center hover:bg-[#E5C158] hover:text-black transition-colors cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center hover:bg-[#E5C158] hover:text-black transition-colors cursor-pointer z-10"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             <div
-              className="max-w-4xl w-full max-h-[85vh] flex flex-col md:flex-row items-center gap-8 p-4 rounded-2xl bg-white/2 border border-white/10"
+              className="max-w-4xl w-full max-h-[88vh] flex flex-col md:flex-row items-center gap-6 p-4 sm:p-6 rounded-2xl bg-white/3 border border-white/10 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-full md:w-2/3 h-[50vh] md:h-[70vh] rounded-xl overflow-hidden relative">
+              <div className="w-full md:w-2/3 h-[40vh] md:h-[65vh] rounded-xl overflow-hidden relative flex-shrink-0">
                 <img
                   src={activeItem.src}
                   alt={activeItem.label}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain rounded-lg"
                 />
               </div>
 
               <div className="w-full md:w-1/3 text-left flex flex-col justify-center">
-                <span className="text-[0.7rem] uppercase tracking-[0.3em] text-[#E5C158] mb-2 font-medium">
+                <span className="text-[0.68rem] uppercase tracking-[0.3em] text-[#E5C158] mb-2 font-medium">
                   Memoir // {activeItem.numeral}
                 </span>
-                <h3
-                  className="text-3xl font-light text-[#F9F6F0] mb-4"
-                  style={{ fontFamily: 'Cormorant Garamond, serif' }}
-                >
+                <h3 className="text-2xl sm:text-3xl font-light text-[#F9F6F0] mb-3 serif">
                   {activeItem.label}
                 </h3>
-                <p
-                  className="text-[#E5E0D8] italic text-lg leading-relaxed mb-6"
-                  style={{ fontFamily: 'Cormorant Garamond, serif' }}
-                >
+                <p className="text-[#E5E0D8] italic text-base sm:text-lg leading-relaxed mb-4 serif">
                   "{activeItem.quote}"
                 </p>
-                <div className="text-[0.75rem] uppercase tracking-[0.2em] text-[#8E8A84]">
+                <div className="text-[0.7rem] uppercase tracking-[0.2em] text-[#8E8A84]">
                   {activeItem.tag}
                 </div>
               </div>

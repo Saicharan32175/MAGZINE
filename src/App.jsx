@@ -176,10 +176,10 @@ function App() {
       {!preloading && currentPage > 1 && currentPage !== PS_PAGE && (
         <button
           onClick={prevPage}
-          className="fixed left-4 top-1/2 -translate-y-1/2 z-[100] w-12 h-12 min-w-[44px] min-h-[44px] rounded-full bg-black/60 border border-white/10 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
+          className="fixed left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-[100] w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/75 border border-white/15 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
           title="Previous Page (←)"
         >
-          <ChevronLeft size={22} className="group-hover:-translate-x-0.5 transition-transform" />
+          <ChevronLeft size={19} className="group-hover:-translate-x-0.5 transition-transform" />
         </button>
       )}
 
@@ -187,10 +187,10 @@ function App() {
       {!preloading && currentPage < MAIN_PAGES && currentPage !== PS_PAGE && (
         <button
           onClick={nextPage}
-          className="fixed right-4 top-1/2 -translate-y-1/2 z-[100] w-12 h-12 min-w-[44px] min-h-[44px] rounded-full bg-black/60 border border-white/10 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
+          className="fixed right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-[100] w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/75 border border-white/15 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
           title="Next Page (→)"
         >
-          <ChevronRight size={22} className="group-hover:translate-x-0.5 transition-transform" />
+          <ChevronRight size={19} className="group-hover:translate-x-0.5 transition-transform" />
         </button>
       )}
 
@@ -198,17 +198,17 @@ function App() {
       {!preloading && currentPage === PS_PAGE && (
         <button
           onClick={() => navigate(MAIN_PAGES)}
-          className="fixed left-4 top-1/2 -translate-y-1/2 z-[100] w-12 h-12 min-w-[44px] min-h-[44px] rounded-full bg-black/60 border border-white/10 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
+          className="fixed left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-[100] w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/75 border border-white/15 text-[#E5C158] flex items-center justify-center backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] hover:bg-[#E5C158] hover:text-[#0b0710] transition-all duration-300 cursor-pointer group"
           title="Back to Finale"
         >
-          <ChevronLeft size={22} className="group-hover:-translate-x-0.5 transition-transform" />
+          <ChevronLeft size={19} className="group-hover:-translate-x-0.5 transition-transform" />
         </button>
       )}
 
       {/* Magazine book frame */}
-      <main className="w-full h-screen flex justify-center items-center relative z-10 px-2 sm:px-6 py-4">
+      <main className="w-full h-screen flex justify-center items-center relative z-10 px-1 sm:px-6 py-2 sm:py-4">
         <div
-          className="w-full max-w-[1360px] h-[90vh] max-h-[860px] relative rounded-[24px] bg-black/40 border border-white/10 backdrop-blur-[25px] shadow-[0_30px_80px_rgba(0,0,0,0.9)] overflow-hidden"
+          className="w-full max-w-[1360px] h-[92vh] sm:h-[90vh] max-h-[860px] min-h-[500px] sm:min-h-[580px] relative rounded-2xl sm:rounded-[24px] bg-black/40 border border-white/10 backdrop-blur-[25px] shadow-[0_30px_80px_rgba(0,0,0,0.9)] overflow-y-auto md:overflow-hidden no-scrollbar"
           style={{ perspective: '2000px' }}
         >
           <AnimatePresence mode="wait" custom={direction}>
@@ -231,7 +231,7 @@ function App() {
           </AnimatePresence>
 
           {/* Progress dots */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[50] flex items-center gap-2.5 bg-black/70 border border-white/10 px-5 py-1.5 rounded-full backdrop-blur-md">
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-[50] flex items-center gap-2 sm:gap-2.5 bg-black/80 border border-white/15 px-3.5 sm:px-5 py-1 sm:py-1.5 rounded-full backdrop-blur-md shadow-lg">
             {/* Main pages dots */}
             {Array.from({ length: MAIN_PAGES }).map((_, i) => {
               const page = i + 1;
@@ -240,9 +240,9 @@ function App() {
                 <button
                   key={page}
                   onClick={() => navigate(page)}
-                  className={`transition-all duration-300 rounded-full cursor-pointer min-w-[8px] min-h-[8px] ${
+                  className={`transition-all duration-300 rounded-full cursor-pointer min-w-[7px] min-h-[7px] ${
                     isActive
-                      ? 'w-6 h-2 bg-[#E5C158] shadow-[0_0_10px_rgba(229,193,88,0.5)]'
+                      ? 'w-5 sm:w-6 h-2 bg-[#E5C158] shadow-[0_0_10px_rgba(229,193,88,0.5)]'
                       : 'w-2 h-2 bg-white/30 hover:bg-white/60'
                   }`}
                   title={`Page ${page}`}
